@@ -631,7 +631,7 @@ $$('[data-view]').forEach(b => { if (b.tagName === 'BUTTON') b.onclick = () => {
 }; });
 
 /* ---------- Exportação ---------- */
-const slug = () => ($('#nome').value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'embalagem');
+const slug = () => ($('#nome').value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^[-._]+|[-._]+$/g, '').slice(0, 100) || 'embalagem');
 let downloads;
 const capacidade = window.claude?.use ? window.claude.use('downloads').then(d => downloads = d) : null;
 async function baixar(nome, dados, tipo) {

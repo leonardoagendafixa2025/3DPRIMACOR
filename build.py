@@ -28,8 +28,13 @@ dist = raiz / "dist"
 dist.mkdir(exist_ok=True)
 (dist / "artifact.html").write_text(
     '<meta name="claude:viewport-fit-sides" content="cover">\n' + cabeca + corpo(dwg), encoding="utf-8")
-(dist / "vinco.html").write_text(
+html_completo = (
     '<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8">'
     '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-    + cabeca + "</head><body>\n" + corpo(pdf + dwg) + "</body></html>\n", encoding="utf-8")
-print("dist/vinco.html e dist/artifact.html gerados")
+    + cabeca + "</head><body>\n" + corpo(pdf + dwg) + "</body></html>\n"
+)
+(dist / "vinco.html").write_text(html_completo, encoding="utf-8")
+(dist / "index.html").write_text(html_completo, encoding="utf-8")
+(raiz / "vinco.html").write_text(html_completo, encoding="utf-8")
+(raiz / "index.html").write_text(html_completo, encoding="utf-8")
+print("dist/vinco.html, dist/index.html, vinco.html e index.html gerados com sucesso!")
