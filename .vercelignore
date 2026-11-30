@@ -1,0 +1,13 @@
+.git
+.gemini
+Minhas Facas
+src
+vendor
+build.py
+extract_ecma.py
+auditar_3d.mjs
+README.md
+vinco-frontend-v1.md
+*.log
+Thumbs.db
+.DS_Store
