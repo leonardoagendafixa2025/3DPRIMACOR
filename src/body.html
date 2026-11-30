@@ -1,0 +1,253 @@
+<div id="app" data-view="split">
+  <header class="top">
+    <div class="brand-wrap">
+      <img class="brand-logo brand-light" src="/*LOGO_LIGHT*/" alt="Primacor Gráfica">
+      <img class="brand-logo brand-dark" src="/*LOGO_DARK*/" alt="Primacor Gráfica">
+    </div>
+    <input id="nome" class="nome" value="Café Serra Clara 250 g (exemplo)" aria-label="Nome do projeto">
+    <div class="seg" role="group" aria-label="Modo de visualização">
+      <button data-view="2d" aria-pressed="false">Dieline</button>
+      <button data-view="split" aria-pressed="true">Dividido</button>
+      <button data-view="3d" aria-pressed="false">3D</button>
+      <button data-view="imp" aria-pressed="false">Imposição</button>
+    </div>
+    <div class="acts">
+      <button id="btnBib" class="destaque">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+        <span>Biblioteca ECMA</span>
+      </button>
+      <button id="importar">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+        <span>Importar faca</span>
+      </button>
+      <button id="abrir">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+        <span>Abrir projeto</span>
+      </button>
+      <input id="fFaca" type="file" accept=".pdf,.ai,.svg,.dxf,.dwg" hidden>
+      <button id="salvar">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+        <span>Salvar projeto</span>
+      </button>
+      <select id="expSel" aria-label="Formato de exportação">
+        <option value="html">HTML 3D fechado</option>
+        <option value="svg">Dieline SVG</option>
+        <option value="dxf">Dieline DXF</option>
+        <option value="png">Imagem do 3D (PNG)</option>
+      </select>
+      <button id="exportar" class="primary">
+        <span>Exportar</span>
+        <svg class="ico ico-shift" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </button>
+      <button id="themeBtn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro"></button>
+      <input id="fProj" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <aside class="params" aria-label="Estrutura">
+    <h2>Estrutura</h2>
+    <p id="modeloRef" class="hint"></p>
+    <div id="campos" class="campos"></div>
+    <div id="painelBox" hidden></div>
+    <p class="hint">Medidas em milímetros com compensação de espessura (CAL) aplicada nas abas e encaixes.</p>
+    <h2>Camadas</h2>
+    <div class="layers">
+      <label><input type="checkbox" id="lyCut" checked><i class="sw cut"></i>Corte</label>
+      <label><input type="checkbox" id="lyCrease" checked><i class="sw crease"></i>Vinco</label>
+      <label><input type="checkbox" id="lyPerf" checked><i class="sw perf"></i>Picote</label>
+      <label><input type="checkbox" id="lyBleed" checked><i class="sw bleed"></i>Sangria 3 mm</label>
+      <label><input type="checkbox" id="lyDim" checked><i class="sw dim"></i>Cotas</label>
+      <label><input type="checkbox" id="lyArt" checked><i class="sw art"></i>Arte</label>
+    </div>
+  </aside>
+
+  <nav class="tools" aria-label="Ferramentas de desenho">
+    <button data-tool="sel" aria-pressed="true" title="Selecionar, mover handles e panorâmica (V)"><svg viewBox="0 0 24 24"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></svg><span>Selecionar</span></button>
+    <button data-tool="line" aria-pressed="false" title="Linha reta (L)"><svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></svg><span>Linha</span></button>
+    <button data-tool="curve" aria-pressed="false" title="Curva / Arco (A)"><svg viewBox="0 0 24 24"><path d="M4 18C7 6 17 6 20 18"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><circle cx="12" cy="7" r="1.5"/></svg><span>Curva</span></button>
+    <button data-tool="rect" aria-pressed="false" title="Retângulo (R)"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/></svg><span>Retângulo</span></button>
+    <button data-tool="circle" aria-pressed="false" title="Círculo (C)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><span>Círculo</span></button>
+    <button data-tool="measure" aria-pressed="false" title="Medir (M)"><svg viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/></svg><span>Medir</span></button>
+    <button id="undo" title="Desfazer (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg><span>Desfazer</span></button>
+    <button id="del" title="Apagar seleção (Delete)"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg><span>Apagar</span></button>
+  </nav>
+
+  <main class="stage">
+    <section class="pane2d" aria-label="Dieline">
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Face mostrada">
+          <button data-face="ext" aria-pressed="true">Face externa</button>
+          <button data-face="int" aria-pressed="false">Face interna</button>
+        </div>
+        <label class="inline">Traço<select id="drawLayer"><option value="cut">Corte</option><option value="crease">Vinco</option><option value="perf">Picote</option><option value="note">Anotação</option></select></label>
+        <label class="inline" id="lenBox">Medida<input id="len" type="number" min="0" step="0.1" placeholder="mm"></label>
+        <button id="snapBtn" type="button" aria-pressed="true" title="Atrair para vértices e grade 1 mm">Imã</button>
+        <button id="apply3d" type="button" hidden title="Incorporar linhas/vincos/picotes desenhados ao modelo 3D">Aplicar no 3D</button>
+        <button id="fit">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+          <span>Enquadrar</span>
+        </button>
+      </div>
+      <div class="cad-wrap">
+        <svg id="cad" tabindex="0" aria-label="Área de desenho da dieline"></svg>
+        <div id="selBar" class="sel-bar" hidden>
+          <div class="seg sel-types" role="group" aria-label="Tipo da linha selecionada">
+            <button type="button" data-sel-camada="cut"><i class="dot cut"></i>Corte</button>
+            <button type="button" data-sel-camada="crease"><i class="dot crease"></i>Vinco</button>
+            <button type="button" data-sel-camada="perf"><i class="dot perf"></i>Picote</button>
+            <button type="button" data-sel-camada="note"><i class="dot note"></i>Anot.</button>
+          </div>
+          <div id="selProps" class="sel-props"></div>
+          <button type="button" id="selCurveToggle" hidden>Curvar</button>
+          <button type="button" id="selDup" title="Duplicar elemento">Duplicar</button>
+          <button type="button" id="selDel" title="Apagar elemento">Excluir</button>
+        </div>
+      </div>
+    </section>
+    <section class="pane3d" aria-label="Modelo 3D">
+      <canvas id="gl" aria-label="Embalagem em 3D. Arraste ou use as setas para girar."></canvas>
+      <p id="noGl" class="nogl" hidden>Este navegador não abriu o WebGL. A dieline continua funcionando; abra em um navegador com aceleração gráfica para ver o 3D.</p>
+      <div class="views">
+        <button data-cam="-0.6,0.38" aria-pressed="true">Perspectiva</button>
+        <button data-cam="0,0" aria-pressed="false">Frente</button>
+        <button data-cam="3.14159,0" aria-pressed="false">Verso</button>
+        <button data-cam="0,1.5" aria-pressed="false">Topo</button>
+        <button data-cam="0,-1.5" aria-pressed="false">Fundo</button>
+        <button id="wire3d" aria-pressed="false">Aramado</button>
+      </div>
+      <div class="foldbar">
+        <button id="play">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          <span class="lbl">Animar</span>
+        </button>
+        <button id="tearBtn" hidden>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>
+          <span class="lbl">Destacar picote</span>
+        </button>
+        <label for="fold">Dobra</label>
+        <input id="fold" type="range" min="0" max="100" value="100" style="--pct:100%">
+        <output id="foldOut">100%</output>
+      </div>
+    </section>
+    <section class="paneImp" aria-label="Imposição na folha">
+      <div class="bar">
+        <label class="inline"><input type="checkbox" id="impShowArt" checked> Arte nas poses</label>
+        <label class="inline"><input type="checkbox" id="impShowBleed"> Sangria 3 mm</label>
+        <label class="inline"><input type="checkbox" id="impShowDims" checked> Cotas e fibra</label>
+        <button id="impFit">Enquadrar folha</button>
+      </div>
+      <svg id="impSvg" tabindex="0" aria-label="Prévia da imposição na folha"></svg>
+    </section>
+  </main>
+
+  <aside class="impParams" aria-label="Parâmetros da folha e encaixe">
+    <h2>Folha / Chapa</h2>
+    <label class="full">Formato<select id="impFolha"></select></label>
+    <div class="campos">
+      <label>Largura (mm)<input type="number" id="impSheetW" min="50" max="3000" step="1" value="960"></label>
+      <label>Altura (mm)<input type="number" id="impSheetH" min="50" max="3000" step="1" value="660"></label>
+    </div>
+    <button id="impRotSheet" class="wide">↻ Girar folha (Retrato / Paisagem)</button>
+
+    <h2>Máquina e Margens</h2>
+    <div class="campos">
+      <label>Pinça (mm)<input type="number" id="impGripper" min="0" max="80" step="0.5" value="12"></label>
+      <label>Margem lateral<input type="number" id="impMargSide" min="0" max="50" step="0.5" value="5"></label>
+      <label>Contra-pinça<input type="number" id="impMargTop" min="0" max="50" step="0.5" value="5"></label>
+    </div>
+    <label class="layers"><input type="checkbox" id="impCenterV"> Centralizar na vertical (sem encostar na pinça)</label>
+
+    <h2>Faca e Fibra</h2>
+    <div class="campos">
+      <label>Calha (mm)<input type="number" id="impGap" min="0" max="40" step="0.5" value="6"></label>
+    </div>
+    <div class="quick-gaps">
+      <button type="button" data-gap="0">0 mm (Faca única)</button>
+      <button type="button" data-gap="3">3 mm</button>
+      <button type="button" data-gap="6">6 mm</button>
+    </div>
+    <label class="full">Sentido da fibra
+      <select id="impGrain">
+        <option value="free">Livre (0°, 90°, 180°, 270°)</option>
+        <option value="0_180">Travada 0° / 180° (cabeça-com-pé)</option>
+        <option value="90_270">Travada 90° / 270° (cruzada)</option>
+        <option value="0_only">Sem giro (somente 0°)</option>
+      </select>
+    </label>
+    <label class="layers"><input type="checkbox" id="impDedup"> Mesclar faca única (remover cortes sobrepostos)</label>
+    <button id="impRun" class="primary wide">Recalcular encaixe</button>
+  </aside>
+
+  <aside class="impRes" aria-label="Aproveitamento e exportação da imposição">
+    <h2>Aproveitamento</h2>
+    <div id="impKpis" class="imp-kpis"></div>
+    <div id="impNearMiss" class="imp-tip" hidden></div>
+
+    <h2>Simulador de Tiragem</h2>
+    <div class="campos">
+      <label>Tiragem (un)<input type="number" id="impRunQty" min="1" max="10000000" step="100" value="1000"></label>
+    </div>
+    <p id="impRunInfo" class="hint"></p>
+
+    <h2>Estratégias Encontradas</h2>
+    <div id="impLista" class="imp-lista"></div>
+
+    <h2>Exportar Folha</h2>
+    <div class="imp-exps">
+      <button id="impExpSvg" class="primary wide">Baixar Imposição SVG</button>
+      <button id="impExpDxf" class="wide">Baixar Imposição DXF (Facaria)</button>
+    </div>
+    <p class="hint">Dica: clique em uma peça na folha para desativar/reativar aquela pose individual.</p>
+  </aside>
+
+  <aside class="art" aria-label="Arte e substrato">
+    <h2>Arte</h2>
+    <div id="faces"></div>
+    <button id="template" class="wide">Baixar gabarito para a arte (SVG)</button>
+    <p class="hint">A arte cobre o retângulo total da dieline mais a sangria. A arte interna é montada vista por dentro.</p>
+    <p class="hint">Um retângulo ou círculo desenhado como <b>Corte</b> vira janela vazada no 3D.</p>
+  </aside>
+
+  <footer class="status">
+    <span id="coord">X 0,0  Y 0,0</span>
+    <span id="blank"></span>
+    <div class="status-live">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span id="msg" role="status" aria-live="polite">Arraste para mover a vista, role para aproximar.</span>
+    </div>
+  </footer>
+</div>
+<dialog id="dlgImp" aria-labelledby="impTit">
+  <header><div><h2 id="impTit">Importar faca</h2><p id="impNome" class="hint"></p></div><button id="impOutro">Escolher outro arquivo</button></header>
+  <div id="impCorpo" hidden>
+    <svg id="impPrevia" role="img" aria-label="Prévia da faca importada"></svg>
+    <div class="impOp">
+      <h3>O que é cada linha</h3>
+      <div id="impGrupos"></div>
+      <label id="impPagBox" hidden>Página do PDF<input type="number" id="impPag" min="1" value="1"></label>
+      <label>Escala (%)<input type="number" id="impEscala" value="100" min="0.1" step="any"></label>
+      <label>Fechar vãos de até (mm)<input type="number" id="impFolga" value="3.0" min="0.1" max="10" step="0.1"></label>
+      <label class="chk"><input type="checkbox" id="impEspelho">Desenho visto pelo lado interno (espelhar)</label>
+      <button id="impGirar">Girar 90°</button>
+      <button id="impDelMode" type="button" aria-pressed="false">Excluir linhas na prévia</button>
+      <button id="impRestoreLines" type="button" hidden>Restaurar excluídas (0)</button>
+    </div>
+  </div>
+  <p id="impInfo" role="status" aria-live="polite"></p>
+  <footer><button id="impCancelar">Cancelar</button><button id="impOk" class="primary" disabled>Importar faca</button></footer>
+</dialog>
+<dialog id="dlgBib" aria-labelledby="bibTit">
+  <header>
+    <div><h2 id="bibTit">Biblioteca ECMA (Cartão)</h2><p id="bibInfo" class="hint">Carregando catálogo…</p></div>
+    <button id="bibFechar">Fechar</button>
+  </header>
+  <div class="bib-bar">
+    <div class="bib-search-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="bibBusca" type="search" placeholder="Buscar por código ou nome (ex.: A20, B10, automático, display)…">
+    </div>
+    <select id="bibSerie" aria-label="Filtrar por série ECMA"><option value="">Todas as séries</option></select>
+  </div>
+  <div id="bibGrid" class="bib-grid"></div>
+  <footer class="bib-foot"><button id="bibMais" hidden>Carregar mais modelos</button></footer>
+</dialog>
