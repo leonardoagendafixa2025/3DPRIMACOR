@@ -7,7 +7,8 @@ async function abrirBiblioteca() {
   if (bibCat) return;
   $('#bibInfo').textContent = 'Carregando catálogo ECMA…';
   try {
-    const r = await fetch('ecma/catalogo.json');
+    let r = await fetch('ecma/catalogo.json');
+    if (!r.ok) r = await fetch('dist/ecma/catalogo.json');
     if (!r.ok) throw 0;
     bibCat = await r.json();
     const series = [...new Set(bibCat.map(x => x.series))].sort();
@@ -15,7 +16,7 @@ async function abrirBiblioteca() {
       series.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
     filtrarBiblioteca();
   } catch {
-    $('#bibInfo').textContent = 'Não foi possível carregar ecma/catalogo.json. Use o servidor local (localhost:8080).';
+    $('#bibInfo').textContent = 'Não foi possível carregar ecma/catalogo.json. Verifique os arquivos no servidor.';
   }
 }
 
@@ -38,7 +39,7 @@ function renderBiblioteca() {
   $('#bibGrid').innerHTML = mostra.map(x => `
     <button class="bib-card" data-bib-id="${esc(x.id)}">
       ${x.thumb
-        ? `<img class="bib-thumb" src="${esc(x.thumb)}" alt="${esc(x.name)}" loading="lazy">`
+        ? `<img class="bib-thumb" src="${esc(x.thumb)}" alt="${esc(x.name)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='dist/'+this.getAttribute('src');}">`
         : `<div class="bib-thumb empty"><span>${esc(x.code)}</span></div>`}
       <span class="bib-code">${esc(x.code)}</span>
       <strong>${esc(x.name)}</strong>
@@ -53,7 +54,8 @@ async function carregarModeloEcma(id) {
   if (!item) return;
   $('#bibInfo').textContent = `Carregando ${item.code}…`;
   try {
-    const r = await fetch(`ecma/modelos/${id}.json`);
+    let r = await fetch(`ecma/modelos/${id}.json`);
+    if (!r.ok) r = await fetch(`dist/ecma/modelos/${id}.json`);
     if (!r.ok) throw 0;
     const d = await r.json();
     const segs = d.s.map(([x0, y0, x1, y1, t]) => ({ a: [x0, y0], b: [x1, y1], t: t === 0 ? 'cut' : 'crease' }));
