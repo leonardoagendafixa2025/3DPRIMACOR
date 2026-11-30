@@ -13,7 +13,11 @@ body = ler("body.html").replace("/*LOGO_LIGHT*/", b64png("logo-light.png")).repl
 js = "\n".join([ler("models.js"), ler("viewer3d.js"), ler("leitores.js"), ler("paineis.js"), ler("imposicao.js"), app])
 fontes = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600'
           '&family=Barlow+Semi+Condensed:wght@400;600;700&display=swap">')
-cabeca = f"<title>PRIMACOR GRÁFICA — CAD 3D de Embalagem</title>\n{fontes}\n<style>\n{ler('styles.css')}</style>\n"
+fav_b64 = b64png("favicon.png")
+icones = (f'<link rel="icon" type="image/png" href="{fav_b64}">\n'
+          '<link rel="shortcut icon" href="favicon.ico">\n'
+          f'<link rel="apple-touch-icon" href="{fav_b64}">\n')
+cabeca = f"<title>PRIMACOR GRÁFICA — CAD 3D de Embalagem</title>\n{icones}{fontes}\n<style>\n{ler('styles.css')}</style>\n"
 
 def lib(nome, texto):
     return f'<script type="text/plain" id="lib-{nome}">{texto.replace("</script", "<" + chr(92) + "/script")}</script>\n'
